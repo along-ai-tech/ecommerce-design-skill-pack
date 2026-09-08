@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商详情页黑白线框稿</title>
+<style>
+  :root{
+    --line:#111;          /* 主黑线 */
+    --ink:#111;           /* 黑字 */
+    --muted:#666;         /* 次级灰字 */
+    --card:#f2f2f2;       /* 浅灰卡片 */
+    --hair:#ddd;          /* 细灰分隔 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:#e9e9e9;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    display:flex;justify-content:center;
+    padding:24px 0;
+  }
+  .phone{
+    width:375px;
+    background:#fff;
+    border:2px solid var(--line);
+    overflow:hidden;
+  }
+  /* 每一屏 */
+  .screen{
+    border-bottom:1px solid var(--line);
+    padding:22px 18px 26px;
+  }
+  .screen:last-child{border-bottom:none;}
+  .screen-no{
+    font-size:11px;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--hair);display:inline-block;
+    padding:2px 8px;margin-bottom:14px;
+  }
+  h1.title{
+    font-size:24px;line-height:1.3;font-weight:800;
+    letter-spacing:.5px;
+  }
+  h2.sub{
+    font-size:13px;line-height:1.5;color:var(--muted);
+    margin-top:10px;font-weight:500;
+  }
+  .block-title{
+    font-size:18px;font-weight:800;margin-bottom:12px;
+  }
+  /* 灰卡片 */
+  .card{
+    background:var(--card);
+    border:1px solid var(--hair);
+    border-radius:6px;
+    padding:12px 14px;
+    margin-top:10px;
+  }
+  .card .h{font-size:14px;font-weight:700;margin-bottom:4px;}
+  .card .p{font-size:12px;color:var(--muted);line-height:1.5;}
+  /* 卖点屏 */
+  .sell{margin-top:14px;}
+  .sell .maint{font-size:17px;font-weight:800;line-height:1.3;}
+  .sell .subt{font-size:12px;color:var(--muted);margin-top:4px;}
+  .sell .proof{
+    font-size:11px;color:var(--muted);margin-top:8px;
+    border-left:2px solid var(--line);padding-left:8px;line-height:1.5;
+  }
+  /* 场景四宫格 */
+  .scenes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .scene{width:calc(50% - 4px);background:var(--card);
+    border:1px solid var(--hair);border-radius:6px;padding:12px 10px;}
+  .scene .n{font-size:11px;color:var(--muted);}
+  .scene .t{font-size:13px;font-weight:700;margin-top:4px;line-height:1.35;}
+  /* 产品细节图占位（2~3 张） */
+  .details{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+  .detail-img{
+    width:100%;height:150px;background:var(--card);
+    border:1px dashed #bbb;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:12px;text-align:center;
+  }
+  /* 参数 */
+  .param-row{display:flex;justify-content:space-between;
+    font-size:12px;padding:9px 0;border-bottom:1px dashed var(--hair);}
+  .param-row:last-child{border-bottom:none;}
+  .param-row .k{color:var(--muted);}
+  .param-row .v{font-weight:700;text-align:right;max-width:62%;}
+  .footer-note{font-size:10px;color:var(--muted);text-align:center;
+    padding:14px;letter-spacing:1px;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- 第 1 屏：核心价值主张 -->
+  <section class="screen">
+    <span class="screen-no">SCREEN 01 / 核心价值主张</span>
+    <h1 class="title">【在此填写主标题：差异化的价值承诺，短句、口语、有共鸣】</h1>
+    <h2 class="sub">【在此填写副标题：补充说明或信任状】</h2>
+    <div class="card" style="margin-top:18px;">
+      <div class="h">产品主视觉占位</div>
+      <div class="p">此处放置产品图 / 场景图（低保真用灰色块表示）</div>
+    </div>
+  </section>
+
+  <!-- 第 2 屏：强化主张（隐藏痛/痒/爽，仅主标题） -->
+  <section class="screen">
+    <span class="screen-no">SCREEN 02 / 强化主张</span>
+    <div class="block-title">【在此填写强化主张主标题（与首屏呼应，每次生成 10 个备选让运营选）】</div>
+    <h2 class="sub">【可选副标题，通常与首屏一致】</h2>
+  </section>
+
+  <!-- 第 3~6 屏：卖点 → 购买理由（顺序固定：器型 → 釉色 → 材质 → 搭配） -->
+  <section class="screen">
+    <span class="screen-no">SCREEN 03 / 卖点 → 购买理由（器型）</span>
+    <div class="sell">
+      <div class="maint">【主标题：用户买点，25 字以内，有画面感】</div>
+      <div class="subt">【副标题：产品卖点（器型/造型）】</div>
+      <div class="proof">【佐证：可选】</div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <span class="screen-no">SCREEN 04 / 卖点 → 购买理由（釉色）</span>
+    <div class="sell">
+      <div class="maint">【主标题：用户买点 2】</div>
+      <div class="subt">【副标题：产品卖点（釉色/外观）】</div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <span class="screen-no">SCREEN 05 / 卖点 → 购买理由（材质）</span>
+    <div class="sell">
+      <div class="maint">【主标题：用户买点 3】</div>
+      <div class="subt">【副标题：产品卖点（材质本身）】</div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <span class="screen-no">SCREEN 06 / 卖点 → 购买理由（搭配）</span>
+    <div class="sell">
+      <div class="maint">【主标题：用户买点 4】</div>
+      <div class="subt">【副标题：产品卖点（搭配/用法）】</div>
+    </div>
+    <!-- 更多卖点按 器型→釉色→材质→搭配 顺序继续复制 .sell 区块 -->
+  </section>
+
+  <!-- 第 7 屏：使用场景 -->
+  <section class="screen">
+    <span class="screen-no">SCREEN 07 / 使用场景</span>
+    <div class="block-title">使用场景</div>
+    <div class="scenes">
+      <div class="scene"><div class="n">场景 01</div><div class="t">【高频场景标题】</div></div>
+      <div class="scene"><div class="n">场景 02</div><div class="t">【高客单场景标题】</div></div>
+      <div class="scene"><div class="n">场景 03</div><div class="t">【强关联场景标题】</div></div>
+      <div class="scene"><div class="n">场景 04</div><div class="t">【品牌优势场景标题】</div></div>
+    </div>
+  </section>
+
+  <!-- 第 8 屏：产品细节图（2~3 张，给客户看的细节） -->
+  <section class="screen">
+    <span class="screen-no">SCREEN 08 / 产品细节图</span>
+    <div class="block-title">细节见真章</div>
+    <div class="details">
+      <div class="detail-img">细节图占位 ①【釉面质感 / 口沿 / 底款等】</div>
+      <div class="detail-img">细节图占位 ②【与配件搭配 / 尺寸对比等】</div>
+      <div class="detail-img">细节图占位 ③【可选：工艺 / 使用特写】</div>
+    </div>
+  </section>
+
+  <!-- 决策收口屏：产品参数（仅此一项） -->
+  <section class="screen">
+    <span class="screen-no">FINAL / 产品参数</span>
+    <div class="block-title">产品参数</div>
+    <div class="card">
+      <div class="h">关键参数</div>
+      <div class="param-row"><span class="k">【参数名】</span><span class="v">【数值】</span></div>
+      <div class="param-row"><span class="k">【参数名】</span><span class="v">【数值】</span></div>
+      <div class="param-row"><span class="k">【参数名】</span><span class="v">【数值】</span></div>
+      <div class="param-row"><span class="k">【参数名】</span><span class="v">【数值】</span></div>
+    </div>
+  </section>
+
+  <div class="footer-note">— 电商详情页黑白线框稿 · 低保真原型 —</div>
+</div>
+</body>
+</html>
